@@ -24,3 +24,5 @@ Le he pedido que me genere las comparaciones:
 Me generó tambien los enlaces:  
 
 ![img_3.png](img_3.png)
+
+Le he pedido que me ayudase con las correcciones.

@@ -34,14 +34,13 @@ public class ComparadorServicios {
                 HttpResponse<String> respuesta = cliente.send(peticion,HttpResponse.BodyHandlers.ofString());
                 long fin = System.nanoTime();
 
-                total += (fin-inicio)/1000000;
+                total += (fin-inicio);
                 caracteres = respuesta.body().length();
 
-                media1 = total/3;
-                caracteres1 = caracteres;
-                responde1 = true;
-
             }
+            media1 = total/3/1000000;
+            caracteres1 = caracteres;
+            responde1 = true;
         } catch (Exception e) {
             System.out.println("La web "+url1+" no responde");
         }
@@ -58,14 +57,13 @@ public class ComparadorServicios {
                 HttpResponse<String> respuesta = cliente.send(peticion,HttpResponse.BodyHandlers.ofString());
                 long fin = System.nanoTime();
 
-                total += (fin-inicio)/1000000;
+                total += (fin-inicio);
                 caracteres = respuesta.body().length();
 
-                media2 = total/3;
-                caracteres2 = caracteres;
-                responde2 = true;
-
             }
+            media2 = total/3/1000000;
+            caracteres2 = caracteres;
+            responde2 = true;
         } catch (Exception e) {
             System.out.println("La web "+url2+" no responde");
         }
@@ -83,8 +81,14 @@ public class ComparadorServicios {
             } else {
                 System.out.println("La web con más contenido ha sido: " + url2 + " con " + caracteres2 + " caracteres");
             }
+        } else if (responde1) {
+            System.out.println("La web más rápida ha sido: " + url1 + " con una media de " + media1 + " ms");
+            System.out.println("La web con más contenido ha sido: " + url1 + " con " + caracteres1 + " caracteres");
+        } else if (responde2) {
+            System.out.println("La web más rápida ha sido: " + url2 + " con una media de " + media2 + " ms");
+            System.out.println("La web con más contenido ha sido: " + url2 + " con " + caracteres2 + " caracteres");
         } else {
-            System.out.println("No se pueden comparar: al menos una de las webs no ha respondido");
+            System.out.println("Ninguna de las dos webs ha respondido");
         }
     }
 
